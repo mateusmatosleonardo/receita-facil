@@ -2,10 +2,11 @@ package com.br.digitalbank.presentation.navigation.screens
 
 import kotlinx.serialization.Serializable
 
+@Serializable
 sealed interface Screens {
     @Serializable
-    data object LoginScreen: Screens
+    data object SignInScreen : Screens
 
     @Serializable
-    data object RegisterScreen: Screens
+    data object SignUpScreen : Screens
 }
