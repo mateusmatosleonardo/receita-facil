@@ -4,16 +4,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.RemoveRedEye
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -27,64 +26,69 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.br.digitalbank.ui.theme.DigitalBankTheme
 import com.br.digitalbank.ui.theme.PoppinsFontFamily
 
 @Composable
-fun TextEntryModule(
+fun AppTextField(
     modifier: Modifier,
-    description: String,
+    label: String,
     hint: String,
     textColor: Color,
     cursorColor: Color,
     leadingIcon: ImageVector,
-    textValue: String,
+    value: String,
     imeAction: ImeAction = ImeAction.Default,
     keyboardType: KeyboardType = KeyboardType.Ascii,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     onValueChange: (String) -> Unit,
     trailingIcon: ImageVector? = null,
-    onTrailingIconClick: (() -> Unit)? = {}
+    onTrailingIconClick: (() -> Unit)? = null,
 ) {
-    Column(modifier = Modifier) {
-        OutlinedTextField(
+    val borderColor = MaterialTheme.colorScheme.outlineVariant
+
+    Column(modifier = modifier) {
+        Text(
+            text = label,
+            color = textColor,
+            fontFamily = PoppinsFontFamily,
+            fontSize = 14.sp,
+        )
+        TextField(
             modifier = Modifier.fillMaxWidth(),
-            value = textValue,
+            value = value,
             onValueChange = onValueChange,
+            singleLine = true,
             textStyle = TextStyle(
                 fontFamily = PoppinsFontFamily,
-                textAlign = TextAlign.Start
+                textAlign = TextAlign.Start,
+                color = MaterialTheme.colorScheme.onSurface,
             ),
-            label = {
-                Text(
-                    text = description,
-                    color = textColor,
-                    fontFamily = PoppinsFontFamily
-                )
-            },
             placeholder = {
                 Text(
                     text = hint,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontFamily = PoppinsFontFamily
+                    fontFamily = PoppinsFontFamily,
+                    fontSize = 14.sp,
                 )
             },
             leadingIcon = {
                 Icon(
                     imageVector = leadingIcon,
-                    contentDescription = "ícone do textfield",
+                    contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
             trailingIcon = {
-                if(trailingIcon != null) {
+                if (trailingIcon != null) {
                     Icon(
                         imageVector = trailingIcon,
-                        contentDescription = "ícone do textfield",
+                        contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.clickable {
-                            if(onTrailingIconClick != null) onTrailingIconClick
-                        }
+                            onTrailingIconClick?.invoke()
+                        },
                     )
                 }
             },
@@ -92,36 +96,42 @@ fun TextEntryModule(
                 capitalization = KeyboardCapitalization.None,
                 autoCorrectEnabled = true,
                 keyboardType = keyboardType,
-                imeAction = imeAction
+                imeAction = imeAction,
             ),
             visualTransformation = visualTransformation,
-            colors = OutlinedTextFieldDefaults.colors(
-                cursorColor,
-                focusedBorderColor = Color.Black,
-                unfocusedBorderColor = Color.Black
-            )
+            colors = TextFieldDefaults.colors(
+                cursorColor = cursorColor,
+                focusedIndicatorColor = borderColor,
+                unfocusedIndicatorColor = borderColor,
+                disabledIndicatorColor = borderColor,
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+                disabledContainerColor = Color.Transparent,
+                focusedLabelColor = textColor,
+                unfocusedLabelColor = textColor,
+            ),
         )
     }
 }
 
 @Preview
 @Composable
-private fun TextEntryModulePreview() {
+private fun AppTextFieldPreview() {
     DigitalBankTheme {
-        TextEntryModule(
-            description = "Email",
+        AppTextField(
+            label = "Email",
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 8.dp, end = 8.dp, bottom = 5.dp),
             hint = "teste@gmail.com",
             leadingIcon = Icons.Default.Email,
-            textValue = "123456",
+            value = "123456",
             textColor = Color.Black,
             cursorColor = MaterialTheme.colorScheme.onSurface,
             onValueChange = {},
             trailingIcon = Icons.Filled.RemoveRedEye,
             onTrailingIconClick = {},
-            visualTransformation = PasswordVisualTransformation()
+            visualTransformation = PasswordVisualTransformation(),
         )
     }
 }
