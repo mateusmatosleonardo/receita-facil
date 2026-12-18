@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
@@ -32,7 +33,8 @@ import com.br.digitalbank.ui.theme.PoppinsFontFamily
 
 @Composable
 fun AppTextField(
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
+    textFieldModifier: Modifier = Modifier,
     label: String,
     hint: String,
     textColor: Color,
@@ -41,6 +43,7 @@ fun AppTextField(
     value: String,
     imeAction: ImeAction = ImeAction.Default,
     keyboardType: KeyboardType = KeyboardType.Ascii,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     onValueChange: (String) -> Unit,
     trailingIcon: ImageVector? = null,
@@ -56,7 +59,7 @@ fun AppTextField(
             fontSize = 14.sp,
         )
         TextField(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = textFieldModifier.fillMaxWidth(),
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
@@ -98,6 +101,7 @@ fun AppTextField(
                 keyboardType = keyboardType,
                 imeAction = imeAction,
             ),
+            keyboardActions = keyboardActions,
             visualTransformation = visualTransformation,
             colors = TextFieldDefaults.colors(
                 cursorColor = cursorColor,
