@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
                 val navController: NavHostController = rememberNavController()
 
                 RootHost(
-                    startDestination = Screens.LoginScreen,
+                    startDestination = Screens.SignInScreen,
                     navController = navController
                 )
             }
